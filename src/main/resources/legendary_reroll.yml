@@ -1,0 +1,419 @@
+# ======================================================
+# DeluxeMenus - Legendary Reroll GUI Template
+# Place this file in: /plugins/DeluxeMenus/gui_menus/legendary_reroll.yml
+# Register in DeluxeMenus config.yml:
+#
+# gui_menus:
+#   legendary_reroll:
+#     file: legendary_reroll.yml
+# ======================================================
+
+menu_title: '&8Legendary Reroll System'
+open_command:
+  - legendaryrerollmenu
+  - lrerollmenu
+size: 45
+
+# Background filler item
+open_requirement:
+  requirements:
+    permission:
+      type: has permission
+      permission: legendaryreroll.use
+      deny_commands:
+        - "[message] &cYou do not have permission to open the Legendary Reroll GUI."
+
+items:
+  # --- Filler Glass ---
+  'filler':
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 0-9
+      - 16-26
+      - 27-29
+      - 34-35
+      - 36-44
+    display_name: ' '
+    priority: 1
+
+  # --- Party Slot 1 (Slot 10) ---
+  'party_slot_1_empty':
+    material: BARRIER
+    slot: 10
+    display_name: '&cSlot 1: Empty'
+    lore:
+      - '&7No Pokémon in this slot.'
+    priority: 1
+    view_requirement:
+      requirements:
+        empty:
+          type: string equals
+          input: '%lreroll_party_slot_0_type%'
+          value: 'None'
+  'party_slot_1_selected':
+    material: GOLDEN_APPLE
+    slot: 10
+    display_name: '&a[Selected] %lreroll_party_slot_0_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_0_type%'
+      - '&7Points Value: &e%lreroll_party_slot_0_points% pts'
+      - ''
+      - '&a▶ Click to DESELECT this Pokémon'
+    priority: 2
+    view_requirement:
+      requirements:
+        selected:
+          type: string equals
+          input: '%lreroll_party_slot_0_selected%'
+          value: 'yes'
+    left_click_commands:
+      - '[player] lreroll toggle 0'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 0'
+      - '[refresh]'
+  'party_slot_1_unselected':
+    material: APPLE
+    slot: 10
+    display_name: '&f%lreroll_party_slot_0_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_0_type%'
+      - '&7Points Value: &e%lreroll_party_slot_0_points% pts'
+      - ''
+      - '&e▶ Click to SELECT this Pokémon'
+    priority: 3
+    left_click_commands:
+      - '[player] lreroll toggle 0'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 0'
+      - '[refresh]'
+
+  # --- Party Slot 2 (Slot 11) ---
+  'party_slot_2_empty':
+    material: BARRIER
+    slot: 11
+    display_name: '&cSlot 2: Empty'
+    lore:
+      - '&7No Pokémon in this slot.'
+    priority: 1
+    view_requirement:
+      requirements:
+        empty:
+          type: string equals
+          input: '%lreroll_party_slot_1_type%'
+          value: 'None'
+  'party_slot_2_selected':
+    material: GOLDEN_APPLE
+    slot: 11
+    display_name: '&a[Selected] %lreroll_party_slot_1_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_1_type%'
+      - '&7Points Value: &e%lreroll_party_slot_1_points% pts'
+      - ''
+      - '&a▶ Click to DESELECT this Pokémon'
+    priority: 2
+    view_requirement:
+      requirements:
+        selected:
+          type: string equals
+          input: '%lreroll_party_slot_1_selected%'
+          value: 'yes'
+    left_click_commands:
+      - '[player] lreroll toggle 1'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 1'
+      - '[refresh]'
+  'party_slot_2_unselected':
+    material: APPLE
+    slot: 11
+    display_name: '&f%lreroll_party_slot_1_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_1_type%'
+      - '&7Points Value: &e%lreroll_party_slot_1_points% pts'
+      - ''
+      - '&e▶ Click to SELECT this Pokémon'
+    priority: 3
+    left_click_commands:
+      - '[player] lreroll toggle 1'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 1'
+      - '[refresh]'
+
+  # --- Party Slot 3 (Slot 12) ---
+  'party_slot_3_empty':
+    material: BARRIER
+    slot: 12
+    display_name: '&cSlot 3: Empty'
+    lore:
+      - '&7No Pokémon in this slot.'
+    priority: 1
+    view_requirement:
+      requirements:
+        empty:
+          type: string equals
+          input: '%lreroll_party_slot_2_type%'
+          value: 'None'
+  'party_slot_3_selected':
+    material: GOLDEN_APPLE
+    slot: 12
+    display_name: '&a[Selected] %lreroll_party_slot_2_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_2_type%'
+      - '&7Points Value: &e%lreroll_party_slot_2_points% pts'
+      - ''
+      - '&a▶ Click to DESELECT this Pokémon'
+    priority: 2
+    view_requirement:
+      requirements:
+        selected:
+          type: string equals
+          input: '%lreroll_party_slot_2_selected%'
+          value: 'yes'
+    left_click_commands:
+      - '[player] lreroll toggle 2'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 2'
+      - '[refresh]'
+  'party_slot_3_unselected':
+    material: APPLE
+    slot: 12
+    display_name: '&f%lreroll_party_slot_2_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_2_type%'
+      - '&7Points Value: &e%lreroll_party_slot_2_points% pts'
+      - ''
+      - '&e▶ Click to SELECT this Pokémon'
+    priority: 3
+    left_click_commands:
+      - '[player] lreroll toggle 2'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 2'
+      - '[refresh]'
+
+  # --- Party Slot 4 (Slot 13) ---
+  'party_slot_4_empty':
+    material: BARRIER
+    slot: 13
+    display_name: '&cSlot 4: Empty'
+    lore:
+      - '&7No Pokémon in this slot.'
+    priority: 1
+    view_requirement:
+      requirements:
+        empty:
+          type: string equals
+          input: '%lreroll_party_slot_3_type%'
+          value: 'None'
+  'party_slot_4_selected':
+    material: GOLDEN_APPLE
+    slot: 13
+    display_name: '&a[Selected] %lreroll_party_slot_3_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_3_type%'
+      - '&7Points Value: &e%lreroll_party_slot_3_points% pts'
+      - ''
+      - '&a▶ Click to DESELECT this Pokémon'
+    priority: 2
+    view_requirement:
+      requirements:
+        selected:
+          type: string equals
+          input: '%lreroll_party_slot_3_selected%'
+          value: 'yes'
+    left_click_commands:
+      - '[player] lreroll toggle 3'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 3'
+      - '[refresh]'
+  'party_slot_4_unselected':
+    material: APPLE
+    slot: 13
+    display_name: '&f%lreroll_party_slot_3_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_3_type%'
+      - '&7Points Value: &e%lreroll_party_slot_3_points% pts'
+      - ''
+      - '&e▶ Click to SELECT this Pokémon'
+    priority: 3
+    left_click_commands:
+      - '[player] lreroll toggle 3'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 3'
+      - '[refresh]'
+
+  # --- Party Slot 5 (Slot 14) ---
+  'party_slot_5_empty':
+    material: BARRIER
+    slot: 14
+    display_name: '&cSlot 5: Empty'
+    lore:
+      - '&7No Pokémon in this slot.'
+    priority: 1
+    view_requirement:
+      requirements:
+        empty:
+          type: string equals
+          input: '%lreroll_party_slot_4_type%'
+          value: 'None'
+  'party_slot_5_selected':
+    material: GOLDEN_APPLE
+    slot: 14
+    display_name: '&a[Selected] %lreroll_party_slot_4_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_4_type%'
+      - '&7Points Value: &e%lreroll_party_slot_4_points% pts'
+      - ''
+      - '&a▶ Click to DESELECT this Pokémon'
+    priority: 2
+    view_requirement:
+      requirements:
+        selected:
+          type: string equals
+          input: '%lreroll_party_slot_4_selected%'
+          value: 'yes'
+    left_click_commands:
+      - '[player] lreroll toggle 4'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 4'
+      - '[refresh]'
+  'party_slot_5_unselected':
+    material: APPLE
+    slot: 14
+    display_name: '&f%lreroll_party_slot_4_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_4_type%'
+      - '&7Points Value: &e%lreroll_party_slot_4_points% pts'
+      - ''
+      - '&e▶ Click to SELECT this Pokémon'
+    priority: 3
+    left_click_commands:
+      - '[player] lreroll toggle 4'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 4'
+      - '[refresh]'
+
+  # --- Party Slot 6 (Slot 15) ---
+  'party_slot_6_empty':
+    material: BARRIER
+    slot: 15
+    display_name: '&cSlot 6: Empty'
+    lore:
+      - '&7No Pokémon in this slot.'
+    priority: 1
+    view_requirement:
+      requirements:
+        empty:
+          type: string equals
+          input: '%lreroll_party_slot_5_type%'
+          value: 'None'
+  'party_slot_6_selected':
+    material: GOLDEN_APPLE
+    slot: 15
+    display_name: '&a[Selected] %lreroll_party_slot_5_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_5_type%'
+      - '&7Points Value: &e%lreroll_party_slot_5_points% pts'
+      - ''
+      - '&a▶ Click to DESELECT this Pokémon'
+    priority: 2
+    view_requirement:
+      requirements:
+        selected:
+          type: string equals
+          input: '%lreroll_party_slot_5_selected%'
+          value: 'yes'
+    left_click_commands:
+      - '[player] lreroll toggle 5'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 5'
+      - '[refresh]'
+  'party_slot_6_unselected':
+    material: APPLE
+    slot: 15
+    display_name: '&f%lreroll_party_slot_5_name%'
+    lore:
+      - '&7Rarity Tier: &b%lreroll_party_slot_5_type%'
+      - '&7Points Value: &e%lreroll_party_slot_5_points% pts'
+      - ''
+      - '&e▶ Click to SELECT this Pokémon'
+    priority: 3
+    left_click_commands:
+      - '[player] lreroll toggle 5'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll toggle 5'
+      - '[refresh]'
+
+  # --- Reroll Stats / Status (Slot 31) ---
+  'status_info':
+    material: BOOK
+    slot: 30
+    display_name: '&d&lReroll Status Summary'
+    lore:
+      - '&7Selected: &a%lreroll_selected_count%&7/&a%lreroll_required_count% &7Pokémon'
+      - '&7Total Quality Points: &e%lreroll_total_points% pts'
+      - '&7Resulting Bracket: &d&l%lreroll_bracket_name%'
+      - ''
+      - '&bCosts Required:'
+      - '&7- Coins: &6$%lreroll_cost_money%'
+      - '&7- Item: &f%lreroll_cost_item_amount%x %lreroll_cost_item_name%'
+    priority: 1
+
+  # --- Reset Button (Slot 32) ---
+  'reset_button':
+    material: REDSTONE_BLOCK
+    slot: 31
+    display_name: '&c&lReset Selections'
+    lore:
+      - '&7Clears all currently selected Pokémon'
+      - '&7from the synthesis machine.'
+    left_click_commands:
+      - '[player] lreroll reset'
+      - '[refresh]'
+    right_click_commands:
+      - '[player] lreroll reset'
+      - '[refresh]'
+    priority: 1
+
+  # --- Execute Button - CAN EXECUTE (Slot 32) ---
+  'execute_button_enabled':
+    material: BEACON
+    slot: 32
+    display_name: '&a&lExecute Legendary Reroll'
+    lore:
+      - '&7Ready to synthesize!'
+      - '&eClick to start synthesis & Reroll!'
+    priority: 2
+    view_requirement:
+      requirements:
+        can_execute:
+          type: string equals
+          input: '%lreroll_can_execute%'
+          value: 'true'
+    left_click_commands:
+      - '[player] lreroll execute'
+      - '[close]'
+    right_click_commands:
+      - '[player] lreroll execute'
+      - '[close]'
+
+  # --- Execute Button - CANNOT EXECUTE (Slot 32) ---
+  'execute_button_disabled':
+    material: BARRIER
+    slot: 32
+    display_name: '&c&lCannot Execute Reroll'
+    lore:
+      - '&7Requirements not met.'
+      - '&7Ensure correct selection count &'
+      - '&7you have enough Money / Nether Stars.'
+    priority: 1

@@ -1,0 +1,23 @@
+name: LegendaryReroll
+version: 1.0.0
+main: com.pixelclub.reroll.LegendaryRerollPlugin
+api-version: "1.21"
+description: Standsalone Legendary Reroll plugin for Cobblemon
+authors: [PixelclubDev]
+depend:
+  - PlaceholderAPI
+softdepend:
+  - Vault
+commands:
+  legendaryreroll:
+    description: Main command for Legendary Reroll
+    aliases: [lreroll]
+    usage: /lreroll <toggle|execute|reset|reload>
+    permission: legendaryreroll.use
+permissions:
+  legendaryreroll.use:
+    description: Access to Legendary Reroll commands and GUI
+    default: true
+  legendaryreroll.admin:
+    description: Access to administrative commands (reload, etc.)
+    default: op

@@ -1,0 +1,291 @@
+# ======================================================
+# Legendary Reroll Config
+# Standalone Spigot/Paper Plugin for Cobblemon
+# ======================================================
+
+enabled: true
+required_pokemon_count: 3
+
+costs:
+  # Vault economy cost
+  money: 50000.0
+  # Item cost required to perform reroll
+  item:
+    type: "minecraft:nether_star"
+    amount: 0
+    display_name: "&eNether Star"
+
+# Point values for each classification
+points:
+  primary_legendary: 40
+  secondary_legendary: 30
+  mythical: 20
+  ultra_beast: 10
+  paradox: 5
+
+# Points-to-reward brackets
+# Points range determines which bracket is hit.
+# Brackets define the chances of rolling each tier.
+brackets:
+  - min_points: 0
+    max_points: 30
+    name: "Common Synthesis"
+    chances:
+      paradox: 60
+      ultra_beast: 30
+      mythical: 10
+      secondary_legendary: 0
+      primary_legendary: 0
+  - min_points: 31
+    max_points: 70
+    name: "Rare Synthesis"
+    chances:
+      paradox: 15
+      ultra_beast: 25
+      mythical: 40
+      secondary_legendary: 18
+      primary_legendary: 2
+  - min_points: 71
+    max_points: 100
+    name: "Epic Synthesis"
+    chances:
+      paradox: 0
+      ultra_beast: 10
+      mythical: 30
+      secondary_legendary: 45
+      primary_legendary: 15
+  - min_points: 101
+    max_points: 999
+    name: "Legendary Synthesis"
+    chances:
+      paradox: 0
+      ultra_beast: 0
+      mythical: 10
+      secondary_legendary: 40
+      primary_legendary: 50
+
+# General Rules
+settings:
+  # Retain average level of sacrificed Pokémon
+  retain_level: true
+  # Default level if retain_level is false
+  default_level: 70
+  # Minimum level output (never lower than this)
+  min_level: 1
+
+  # Shiny modifier
+  shiny:
+    # Base shiny rate of output Pokémon
+    base_chance: 0.001
+    # Additional shiny chance per shiny Pokémon sacrificed
+    bonus_per_sacrificed_shiny: 0.05
+    # Hard cap: base_chance + bonuses will never exceed this value (1.0 = 100%)
+    max_chance: 0.20
+
+  # IV distribution
+  ivs:
+    # Set to true to transfer perfect stats or maintain high IV averages
+    transfer_ivs: true
+    # Number of guaranteed 31 IVs in the output Pokémon
+    guaranteed_perfect_ivs: 3
+
+# Candidate card draw chances (5 slots — order = highest to lowest priority)
+# These are normalized automatically if fewer than 5 candidates are generated.
+candidate_chances:
+  - 35.0
+  - 27.5
+  - 17.5
+  - 12.5
+  - 7.5
+
+# Candidate reroll settings
+candidate_reroll:
+  # Flat cost per reroll (set to -1 to use 10% of main cost automatically)
+  flat_cost: 5000.0
+  # Max rerolls allowed per synthesis session (0 = unlimited — not recommended)
+  max_per_session: 5
+
+# Announcement & Rewards
+announcement:
+  broadcast_success: true
+  broadcast_message: "&f[&d&lREROLL&f] &a%player% &fhas sacrificed their Pokémon and obtained a &e%pokemon%&f!"
+  # Console commands run on successful roll
+  # Placeholders: %player%, %pokemon%, %level%, %shiny%
+  success_commands:
+    - "effect give %player% minecraft:hero_of_the_village 10 1"
+
+# Pokemon Classification (Reference list from server config)
+classification:
+  primary_legendary:
+    - "mewtwo"
+    - "lugia"
+    - "hooh"
+    - "kyogre"
+    - "groudon"
+    - "rayquaza"
+    - "dialga"
+    - "palkia"
+    - "giratina"
+    - "regigigas"
+    - "reshiram"
+    - "zekrom"
+    - "kyurem"
+    - "xerneas"
+    - "yveltal"
+    - "zygarde"
+    - "cosmog"
+    - "cosmoem"
+    - "solgaleo"
+    - "lunala"
+    - "necrozma"
+    - "zacian"
+    - "zamazenta"
+    - "eternatus"
+    - "calyrex"
+    - "koraidon"
+    - "miraidon"
+    - "terapagos"
+  secondary_legendary:
+    - "articuno"
+    - "zapdos"
+    - "moltres"
+    - "raikou"
+    - "entei"
+    - "suicune"
+    - "regirock"
+    - "regice"
+    - "registeel"
+    - "latias"
+    - "latios"
+    - "uxie"
+    - "mesprit"
+    - "azelf"
+    - "heatran"
+    - "cresselia"
+    - "cobalion"
+    - "terrakion"
+    - "virizion"
+    - "tornadus"
+    - "thundurus"
+    - "landorus"
+    - "type_null"
+    - "silvally"
+    - "tapu_koko"
+    - "tapu_lele"
+    - "tapu_bulu"
+    - "tapu_fini"
+    - "kubfu"
+    - "urshifu"
+    - "regieleki"
+    - "regidrago"
+    - "glastrier"
+    - "spectrier"
+    - "enamorus"
+    - "wo_chien"
+    - "chien_pao"
+    - "ting_lu"
+    - "chi_yu"
+    - "okidogi"
+    - "fezandipiti"
+    - "munkidori"
+    - "ogerpon"
+  mythical:
+    - "mew"
+    - "celebi"
+    - "jirachi"
+    - "deoxys"
+    - "phione"
+    - "manaphy"
+    - "darkrai"
+    - "shaymin"
+    - "arceus"
+    - "victini"
+    - "keldeo"
+    - "meloetta"
+    - "genesect"
+    - "diancie"
+    - "hoopa"
+    - "volcanion"
+    - "magearna"
+    - "marshadow"
+    - "zeraora"
+    - "meltan"
+    - "melmetal"
+    - "zarude"
+    - "pecharunt"
+  ultra_beast:
+    - "nihilego"
+    - "buzzwole"
+    - "pheromosa"
+    - "xurkitree"
+    - "celesteela"
+    - "kartana"
+    - "guzzlord"
+    - "poipole"
+    - "naganadel"
+    - "stakataka"
+    - "blacephalon"
+  paradox:
+    - "great_tusk"
+    - "scream_tail"
+    - "brute_bonnet"
+    - "flutter_mane"
+    - "slither_wing"
+    - "sandy_shocks"
+    - "iron_treads"
+    - "iron_bundle"
+    - "iron_hands"
+    - "iron_jugulis"
+    - "iron_moth"
+    - "iron_thorns"
+    - "roaring_moon"
+    - "iron_valiant"
+    - "walking_wake"
+    - "iron_leaves"
+    - "gouging_fire"
+    - "raging_bolt"
+    - "iron_boulder"
+    - "iron_crown"
+
+# GUI Customization Settings
+# You can set the material to any Spigot material (e.g. PAPER, LIME_STAINED_GLASS_PANE, etc.)
+# and custom_model_data (CMD) to overlay your custom resource pack textures.
+gui:
+  title: "&8Legendary Reroll Machine"
+  items:
+    filler:
+      material: "GRAY_STAINED_GLASS_PANE"
+      custom_model_data: 0
+    info_book:
+      material: "BOOK"
+      custom_model_data: 0
+    title_decor:
+      material: "LIME_STAINED_GLASS_PANE"
+      custom_model_data: 0
+    rates_button:
+      material: "MAP"
+      custom_model_data: 0
+    party_empty:
+      material: "BARRIER"
+      custom_model_data: 0
+    sacrifice_empty:
+      material: "RED_STAINED_GLASS_PANE"
+      custom_model_data: 0
+    candidate_locked:
+      material: "BARRIER"
+      custom_model_data: 0
+    reset_button:
+      material: "REDSTONE_BLOCK"
+      custom_model_data: 0
+    reroll_candidates_button:
+      material: "GOLD_NUGGET"
+      custom_model_data: 0
+    execute_button_ready:
+      material: "BEACON"
+      custom_model_data: 0
+    execute_button_locked:
+      material: "BARRIER"
+      custom_model_data: 0
+    close_button:
+      material: "BARRIER"
+      custom_model_data: 0
